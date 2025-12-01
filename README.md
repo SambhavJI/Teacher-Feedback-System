@@ -102,7 +102,7 @@ This project allows students to provide feedback about teachers, and the admin c
 
 ---
 
-###📸 Screenshots\
+### Screenshots
 **Home Page**
 <img width="1919" height="1032" alt="image" src="https://github.com/user-attachments/assets/73b6cafd-c125-4fa8-9c66-45eab28260ee" />
 **Review Page**
@@ -115,7 +115,7 @@ This project allows students to provide feedback about teachers, and the admin c
 <img width="1919" height="1033" alt="image" src="https://github.com/user-attachments/assets/2d1d51cf-7c26-421b-a147-5b3ac93d7b1e" />
 
 
-###⭐ Show Support
+### ⭐ Show Support
 
 If you like this project, don't forget to star ⭐ the repo!
 
