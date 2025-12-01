@@ -1,0 +1,622 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0;
+    color: #0056b3;
+}
+
+.admin-link {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 15px;
+    border: 2px solid #0056b3;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.admin-link:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+.intro-box {
+    background: linear-gradient(135deg, #e0f7fa, #c5e1a5);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    color: #212121;
+}
+
+.intro-box h2 {
+    margin: 0 0 15px;
+    font-size: 28px;
+    color: #004d40;
+}
+
+.intro-box p {
+    font-size: 18px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.teacher-list {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.teacher-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.teacher-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.teacher-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px auto;
+    border: 4px solid #0056b3;
+    display: block;
+}
+
+.teacher-card h3 {
+    margin: 10px 0 5px;
+    font-size: 22px;
+    color: #333;
+}
+
+.teacher-card .dept {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.teacher-card .meta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.teacher-card button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.rate-btn {
+    background: #007bff;
+    color: white;
+}
+
+.rate-btn:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+.view-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.view-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.avg {
+    margin-top: 15px;
+    color: #0056b3;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.avg-stars {
+    color: #ffc107;
+    font-size: 20px;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rating-modal {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.modal-overlay.active .rating-modal {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 28px;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.rating-modal h2 {
+    margin: 0 0 20px;
+    font-size: 26px;
+    color: #0056b3;
+    text-align: center;
+}
+
+.stars {
+    font-size: 35px;
+    color: #e0e0e0;
+    margin: 10px 0 25px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.stars .star {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.stars .star.selected,
+.stars .star:hover {
+    color: #ffc107;
+}
+
+.rating-modal textarea,
+.rating-modal input {
+    width: calc(100% - 24px);
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+
+.rating-modal input[type="text"] {
+    height: 45px;
+    min-height: unset;
+}
+
+.rating-modal button {
+    width: 100%;
+    padding: 14px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.rating-modal button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.reviews-pane {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background: #f8f9fa;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 10000;
+    overflow-y: auto;
+    transition: right 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.reviews-pane.open {
+    right: 0;
+}
+
+#closeReviews {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 20px;
+    float: right;
+}
+
+#reviewsTitle {
+    color: #0056b3;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#reviewsList {
+    clear: both;
+}
+
+.review-item {
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.review-item p {
+    margin: 5px 0;
+}
+
+.review-item .review-rating {
+    font-weight: bold;
+    color: #ffc107;
+}
+
+.review-item .review-text {
+    font-style: italic;
+    color: #555;
+}
+
+.review-item .review-meta {
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.dashboard-container h1 {
+    color: #0056b3;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.admin-welcome {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.admin-logout-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.admin-logout-link:hover {
+    color: #c82333;
+}
+
+.admin-add-button {
+    background: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.admin-add-button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.admin-hr {
+    border: 0;
+    height: 1px;
+    background-color: #eee;
+    margin: 30px 0;
+}
+
+.dashboard-container h2 {
+    font-size: 26px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-table th, .admin-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+    background: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.admin-table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.admin-table tr:hover {
+    background-color: #e9f5ff;
+}
+
+.admin-table td .fas.fa-star {
+    color: #ffc107;
+}
+
+.delete-review-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.delete-review-link:hover {
+    color: #c82333;
+    text-decoration: underline;
+}
+
+.review-summary {
+    background: #e0f7fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.review-summary h4 {
+    margin: 0;
+    color: #004d40;
+    font-size: 18px;
+}
+
+.review-rating-star {
+    color: #ffc107;
+    font-size: 16px;
+}
+
+.error-message {
+    color: #dc3545;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #dc3545;
+    background-color: #f8d7da;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+
+    .teacher-list {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-card {
+        width: auto;
+    }
+
+    .rating-modal {
+        padding: 20px;
+    }
+
+    .rating-modal h2 {
+        font-size: 22px;
+    }
+
+    .stars {
+        font-size: 30px;
+    }
+
+    .reviews-pane.open {
+        width: 100%;
+    }
+
+    .admin-table {
+        font-size: 14px;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 10px;
+    }
+}
+
+.dashboard-container h1 {
+    color: #0056b3;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.form-card {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin: 50px auto;
+}
+
+.form-card h2 {
+    margin-top: 0;
+    font-size: 28px;
+    color: #0056b3;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-card .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 20px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.form-card .back-link:hover {
+    color: #0056b3;
+}
+
+.form-card label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-card input[type='text'],
+.form-card input[type='password'],
+.form-card input[type='file'] {
+    width: calc(100% - 24px);
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 0 0 20px;
+    font-size: 15px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
+
+.form-card input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0,123,255,0.3);
+    outline: none;
+}
+
+.form-card button[type='submit'] {
+    padding: 12px 22px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-card button[type='submit']:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
